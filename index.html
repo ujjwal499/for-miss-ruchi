@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>For Miss Ruchi</title>
+<style>
+body{margin:0;display:flex;justify-content:center;align-items:center;height:100vh;background:linear-gradient(135deg,#ff8fb1,#ff6b95);font-family:Arial;color:#fff;overflow:hidden}
+#box{text-align:center}button{padding:14px 34px;border:0;border-radius:30px;font-size:20px;margin:10px;cursor:pointer}
+#yes{background:#ff007f;color:#fff}#no{background:#fff;color:#ff007f;position:fixed}
+#msg{margin-top:20px;font-size:20px}
+.heart{position:fixed;top:-20px;animation:f 8s linear infinite}
+@keyframes f{to{transform:translateY(110vh)}}
+</style></head><body>
+<div id="box">
+<h1>💝 Miss Ruchi 💝</h1>
+<h2>Meri Rani Banogi? 👑❤️</h2>
+<p>~ Mr Perfect</p>
+<button id="yes">Yes 💖</button>
+<button id="no">No 🙈</button>
+<div id="msg"></div>
+</div>
+<script>
+const no=document.getElementById('no'),msg=document.getElementById('msg');
+const arr=["Arey ek baar aur soch lo 🥺","Please Meri Rani ban jao ❤️","Itna bhi mat satao 😭","Come on... Bas YES bol do na 💖","Ab sirf YES hi bacha hai 😍"];
+let c=0;
+function move(){no.style.left=Math.random()*(innerWidth-120)+'px';no.style.top=Math.random()*(innerHeight-60)+'px';}
+no.onclick=()=>{if(c<4){msg.innerText=arr[c];move();c++;}else{no.style.display='none';msg.innerText="😜 No option khatam!";}};
+yes.onclick=()=>{document.body.innerHTML='<div id="box"><h1>💖 Awww Meri Bauaaa 💖🥹</h1><h2>Love You Forever ❤️</h2><h3>~ Mr Perfect</h3></div>';};
+for(let i=0;i<40;i++){let h=document.createElement('div');h.className='heart';h.innerHTML='❤️';h.style.left=Math.random()*100+'vw';h.style.animationDelay=Math.random()*8+'s';document.body.appendChild(h);}
+</script></body></html>
